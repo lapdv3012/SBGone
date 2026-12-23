@@ -1,0 +1,28 @@
+apply plugin: 'maven-publish'
+
+publishing {
+    publications {
+        StringBinderPlugin(MavenPublication) {
+            from components.java
+            groupId 'io.github.lapdv3012'
+            artifactId 'stringbinder'
+            version '1.0.0'
+
+            pom.withXml {
+                asNode().dependencies.dependency.findAll {
+                    def groupId = it.groupId.text()
+                    def artifactId = it.artifactId.text()
+                    groupId == 'com.android.tools.build' ||
+                    groupId == 'com.android.tools' ||
+                    artifactId.contains('gradle-api')
+                }.each {
+                    it.parent().remove(it)
+                }
+            }
+        }
+    }
+
+    repositories {
+        mavenLocal()
+    }
+}

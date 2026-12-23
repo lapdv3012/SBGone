@@ -1,0 +1,76 @@
+apply plugin: 'maven-publish'
+
+// Task to create sources JAR
+tasks.register('sourcesJar', Jar) {
+    from sourceSets.main.kotlin.srcDirs
+    archiveClassifier.set('sources')
+}
+
+// Task to create javadoc JAR (empty for now)
+tasks.register('javadocJar', Jar) {
+    archiveClassifier.set('javadoc')
+}
+
+publishing {
+    publications {
+        stringBinderPlugin(MavenPublication) {
+            from components.java
+
+            groupId = 'io.github.lapdv3012'
+            artifactId = 'stringbinder'
+            version = '1.0.0'
+            // Add sources and javadoc
+            artifact sourcesJar
+            artifact javadocJar
+
+            pom {
+                name = 'StringBinder Gradle Plugin'
+                description = 'A Gradle plugin that automatically encrypts string literals in Android APKs at build time.'
+                url = 'https://github.com/lapdv3012/SBGone'
+                licenses {
+                    license {
+                        name = 'The Apache License, Version 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'lapdv3012'
+                        name = 'lapdv3012'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:https://github.com/lapdv3012/SBGone.git'
+                    developerConnection = 'scm:git:ssh://git@github.com/lapdv3012/SBGone.git'
+                    url = 'https://github.com/lapdv3012/SBGone'
+                }
+                withXml {
+                    asNode().dependencies.dependency.findAll {
+                        def groupId = it.groupId.text()
+                        def artifactId = it.artifactId.text()
+                        groupId == 'com.android.tools.build' ||
+                        groupId == 'com.android.tools' ||
+                        artifactId.contains('gradle-api')
+                    }.each {
+                        it.parent().remove(it)
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        // Maven Local
+        mavenLocal()
+
+        // GitHub Packages (optional)
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/lapdv3012/SBGone")
+            credentials {
+                username = ''
+                password = ''
+            }
+        }
+    }
+}

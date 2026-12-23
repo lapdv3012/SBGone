@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+    id 'stringbinder'
+    id 'org.jetbrains.kotlin.android'
+}
+
+
+import io.github.lapdv3012.stringbinder.plugin.kg.RandomKeyGenerator
+import io.github.lapdv3012.stringbinder.plugin.StringBinderMode
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+android {
+    namespace "com.mobile.stringbinder"
+    compileSdk = 36
+    buildFeatures {
+        buildConfig = true
+    }
+    defaultConfig {
+        applicationId "com.mobile.stringbinder"
+        minSdk = 24
+        targetSdk = 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    kotlin {
+        jvmToolchain(17)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+}
+
+stringbinder {
+    enable = true
+    kg = new RandomKeyGenerator(18)
+    mode = StringBinderMode.bytes
+    implementation = 'io.github.lapdv3012.stringbinder.aeshardened.StringBinderImpl'  // AES Hardened (strongest, 5 layers)
+    debug = false
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}

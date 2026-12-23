@@ -1,0 +1,53 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+build/
+/captures
+graphify-out/
+.externalNativeBuild
+/maven
+/.claude
+
+# Sensitive credentials - DO NOT COMMIT!
+gradle.properties
+github.properties
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# JetBrains IDE
+.idea/
+generated
+.kotlin
+
+# Unit test reports
+TEST*.xml
+
+# Log files
+*.log
+
+*.dex
+
+# Java class files
+*.class
+
+.navigation
+captures/
+output.json
+
+# Applications
+*.app
+*.exe
+*.war
+*.apk
+*.aab
+
